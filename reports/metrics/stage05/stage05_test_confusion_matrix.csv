@@ -1,0 +1,5 @@
+Outcome,True Label,Predicted Label,Count,Share of Test Set (%),Share of True Class (%)
+True Negative (TN),0 (not_cheater),0 (not_cheater),1416,29.7854,85.8182
+False Positive (FP),0 (not_cheater),1 (cheater),234,4.9222,14.1818
+False Negative (FN),1 (cheater),0 (not_cheater),867,18.2373,27.9317
+True Positive (TP),1 (cheater),1 (cheater),2237,47.0551,72.0683

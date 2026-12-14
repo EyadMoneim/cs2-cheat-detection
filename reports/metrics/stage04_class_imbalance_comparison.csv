@@ -1,0 +1,15 @@
+Model,class_weight,Best Params (within weight),CV PR-AUC,Val Accuracy,Val Precision,Val Recall,Val F1,Val Balanced Acc,Val ROC-AUC,Val PR-AUC
+Logistic Regression (L2 Linear Classifier),None,"C=0.1, class_weight=None, solver=newton-cholesky",0.9211,0.7727,0.738,0.8131,0.7737,0.7744,0.8672,0.8924
+Logistic Regression (L2 Linear Classifier),balanced,"C=0.1, class_weight=balanced, solver=lbfgs",0.9218,0.8001,0.8377,0.7216,0.7753,0.7968,0.8669,0.8926
+Decision Tree (Gini Criterion),None,"class_weight=None, max_depth=8, min_samples_leaf=10, min_samples_split=50",0.9102,0.7892,0.7698,0.7974,0.7834,0.7895,0.8654,0.8765
+Decision Tree (Gini Criterion),balanced,"class_weight=balanced, max_depth=8, min_samples_leaf=10, min_samples_split=50",0.9068,0.8112,0.8827,0.6979,0.7795,0.8065,0.8673,0.8793
+Decision Tree (Entropy Criterion),None,"class_weight=None, max_depth=6, min_samples_leaf=10, min_samples_split=50",0.9082,0.784,0.7526,0.8167,0.7833,0.7854,0.8657,0.8739
+Decision Tree (Entropy Criterion),balanced,"class_weight=balanced, max_depth=6, min_samples_leaf=25, min_samples_split=50",0.9083,0.802,0.9051,0.6544,0.7596,0.7958,0.8642,0.8753
+Support Vector Machine (Linear Kernel (LinearSVC)),None,"C=0.01, class_weight=None",0.9212,0.7784,0.7436,0.8189,0.7794,0.7801,0.8681,0.8921
+Support Vector Machine (Linear Kernel (LinearSVC)),balanced,"C=0.01, class_weight=balanced",0.9216,0.8024,0.8494,0.7131,0.7753,0.7987,0.8668,0.892
+Support Vector Machine (Polynomial Kernel (SVC)),None,"C=0.5, class_weight=None, degree=3",0.9077,0.7459,0.6949,0.8351,0.7586,0.7496,0.8519,0.8692
+Support Vector Machine (Polynomial Kernel (SVC)),balanced,"C=0.5, class_weight=balanced, degree=3",0.9107,0.7967,0.8457,0.7028,0.7677,0.7927,0.8501,0.871
+Support Vector Machine (RBF Kernel (SVC)),None,"C=5.0, class_weight=None, gamma=0.001",0.9231,0.7947,0.771,0.8117,0.7908,0.7954,0.8749,0.8961
+Support Vector Machine (RBF Kernel (SVC)),balanced,"C=5.0, class_weight=balanced, gamma=0.001",0.9268,0.8149,0.8873,0.7019,0.7838,0.8101,0.8752,0.8985
+Support Vector Machine (Sigmoid Kernel (SVC)),None,"C=1.0, class_weight=None, gamma=0.001",0.9139,0.7731,0.7415,0.8064,0.7726,0.7745,0.8599,0.8774
+Support Vector Machine (Sigmoid Kernel (SVC)),balanced,"C=1.0, class_weight=balanced, gamma=0.001",0.9176,0.7952,0.8524,0.6912,0.7634,0.7908,0.8593,0.8817
