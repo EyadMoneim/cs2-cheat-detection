@@ -1,0 +1,6 @@
+Class / Summary,Precision,Recall,F1-Score,Support
+not_cheater (0),0.7977,0.8871,0.84,2436
+cheater (1),0.8596,0.7544,0.8035,2231
+accuracy,,,0.8237,4667
+macro avg,0.8286,0.8207,0.8218,4667
+weighted avg,0.8273,0.8237,0.8226,4667

@@ -1,0 +1,239 @@
+{
+  "stage": "Stage 04F - Random Forest (Bonus Model)",
+  "bonus_role": "Upgraded tree-ensemble model (Newer Model Versions bonus); RBF SVM remains the officially selected Stage 05 final model.",
+  "governance": {
+    "train_only_fitting_and_cv": true,
+    "val_used_for_evaluation_and_comparison_only": true,
+    "test_split_accessed": false,
+    "existing_splits_modified": false,
+    "existing_artifacts_modified": false,
+    "positive_class": 1,
+    "positive_class_name": "cheater",
+    "negative_class": 0,
+    "negative_class_name": "not_cheater"
+  },
+  "dataset": {
+    "source_path": "data/processed/cdata_window_features.parquet",
+    "source_sha256": "64c7da666c1e16ea7cfbd78865778cf45e5208231d3d9d66848d50430dae5f49",
+    "predictive_features_input": 233,
+    "active_features_post_vt": 229,
+    "dropped_zero_variance_features": [
+      "attacker_pitch_delta__min",
+      "victim_health__min",
+      "attacker_kill__any_active",
+      "map_thera__is_active"
+    ],
+    "train_samples": 20176,
+    "train_groups": 221,
+    "train_cheater_count": 13088,
+    "train_not_cheater_count": 7088,
+    "val_samples": 4667,
+    "val_groups": 48,
+    "val_cheater_count": 2231,
+    "val_not_cheater_count": 2436,
+    "val_positive_prevalence": 0.478037,
+    "train_val_group_overlap": 0
+  },
+  "baseline_random_forest": {
+    "cv_ap_mean": 0.929326,
+    "cv_ap_std": 0.006502,
+    "cv_time_sec": 19.675,
+    "fit_time_sec": 2.543,
+    "validation_metrics": {
+      "average_precision": 0.901435,
+      "roc_auc": 0.880567,
+      "accuracy": 0.797943,
+      "balanced_accuracy": 0.798543,
+      "precision": 0.775685,
+      "recall": 0.812192,
+      "f1": 0.793519,
+      "specificity": 0.784893,
+      "confusion_matrix": {
+        "tn": 1912,
+        "fp": 524,
+        "fn": 419,
+        "tp": 1812
+      }
+    }
+  },
+  "hyperparameter_tuning": {
+    "method": "GridSearchCV",
+    "cv_splitter": "StratifiedGroupKFold",
+    "n_splits": 5,
+    "shuffle": true,
+    "random_state": 42,
+    "group_column": "group_id",
+    "scoring": "average_precision",
+    "param_grid": {
+      "clf__n_estimators": [
+        150,
+        300
+      ],
+      "clf__max_depth": [
+        12,
+        null
+      ],
+      "clf__min_samples_split": [
+        10,
+        30
+      ],
+      "clf__min_samples_leaf": [
+        4,
+        10
+      ],
+      "clf__max_features": [
+        "sqrt",
+        "log2"
+      ],
+      "clf__class_weight": [
+        null,
+        "balanced"
+      ]
+    },
+    "n_candidates": 64,
+    "total_cv_fits": 320,
+    "best_params": {
+      "class_weight": "balanced",
+      "max_depth": null,
+      "max_features": "sqrt",
+      "min_samples_leaf": 4,
+      "min_samples_split": 10,
+      "n_estimators": 300
+    },
+    "best_cv_ap_mean": 0.933831,
+    "best_cv_ap_std": 0.008388,
+    "best_cv_train_ap_mean": 0.998892,
+    "cv_search_time_sec": 877.441,
+    "final_refit_time_sec": 36.897
+  },
+  "selected_model": {
+    "artifact_path": "models/random_forest_pipeline.joblib",
+    "artifact_sha256": "c94dd80232d9d1bd32f07f508cb4004404925293beaa6e0f7e98f2392ae4e167",
+    "artifact_size_kb": 14985.48,
+    "pipeline_steps": [
+      "vt",
+      "clf"
+    ],
+    "preprocessing": "VarianceThreshold(0.0) (Unscaled)",
+    "n_trees": 300,
+    "tree_depth_min_med_max": [
+      22,
+      29,
+      44
+    ],
+    "tree_leaves_median": 1132,
+    "reload_verified_exact_match": true
+  },
+  "validation_metrics": {
+    "average_precision": 0.906525,
+    "roc_auc": 0.883564,
+    "accuracy": 0.823655,
+    "balanced_accuracy": 0.82074,
+    "precision": 0.859551,
+    "recall": 0.75437,
+    "f1": 0.803533,
+    "specificity": 0.88711,
+    "false_positive_rate": 0.11289,
+    "false_negative_rate": 0.24563,
+    "negative_predictive_value": 0.797711,
+    "val_inference_time_sec": 0.9999
+  },
+  "confusion_matrix": {
+    "labels": [
+      0,
+      1
+    ],
+    "positive_class": 1,
+    "tn": 2161,
+    "fp": 275,
+    "fn": 548,
+    "tp": 1683,
+    "total": 4667
+  },
+  "comparison_summary": {
+    "validation_rank_among_11_models_by_ap": 1,
+    "total_models_compared": 11,
+    "delta_val_ap_vs_svm_rbf": 0.008025,
+    "delta_val_ap_vs_logistic_regression": 0.013925,
+    "delta_val_ap_vs_decision_tree_gini": 0.030025,
+    "delta_val_ap_vs_decision_tree_entropy": 0.031225
+  },
+  "top_10_features": [
+    {
+      "Rank": 1,
+      "Feature": "attacker_shot__active_count",
+      "Importance_Mean": 0.06186214816884932,
+      "Importance_Std_Across_Trees": 0.08057816331326043
+    },
+    {
+      "Rank": 2,
+      "Feature": "attacker_weapon_semi_rifle__active_ratio",
+      "Importance_Mean": 0.05890800926139749,
+      "Importance_Std_Across_Trees": 0.07688812081369813
+    },
+    {
+      "Rank": 3,
+      "Feature": "is_kill_wallbang__any_active",
+      "Importance_Mean": 0.04708790953352134,
+      "Importance_Std_Across_Trees": 0.06921106537001538
+    },
+    {
+      "Rank": 4,
+      "Feature": "is_kill_wallbang__active_count",
+      "Importance_Mean": 0.046942181039216414,
+      "Importance_Std_Across_Trees": 0.07465856532167095
+    },
+    {
+      "Rank": 5,
+      "Feature": "attacker_weapon_semi_rifle__any_active",
+      "Importance_Mean": 0.04179867138584747,
+      "Importance_Std_Across_Trees": 0.07262020857994038
+    },
+    {
+      "Rank": 6,
+      "Feature": "victim_health__mean",
+      "Importance_Mean": 0.0212877216688669,
+      "Importance_Std_Across_Trees": 0.04030578316235307
+    },
+    {
+      "Rank": 7,
+      "Feature": "attacker_vel__max",
+      "Importance_Mean": 0.020089488182908684,
+      "Importance_Std_Across_Trees": 0.026266797418011613
+    },
+    {
+      "Rank": 8,
+      "Feature": "is_kill_headshot__active_count",
+      "Importance_Mean": 0.018461574067473254,
+      "Importance_Std_Across_Trees": 0.02416619031143894
+    },
+    {
+      "Rank": 9,
+      "Feature": "is_kill_headshot__any_active",
+      "Importance_Mean": 0.0157662408432053,
+      "Importance_Std_Across_Trees": 0.022202412477149186
+    },
+    {
+      "Rank": 10,
+      "Feature": "attacker_weapon_auto_rifle__active_ratio",
+      "Importance_Mean": 0.014977329834779993,
+      "Importance_Std_Across_Trees": 0.032948471454462905
+    }
+  ],
+  "runtime": {
+    "total_notebook_runtime_sec": 909.93,
+    "grid_search_time_sec": 877.44,
+    "final_refit_time_sec": 36.9
+  },
+  "environment": {
+    "python": "3.12.4",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "pyarrow": "26.0.1",
+    "scikit_learn": "1.10.0",
+    "joblib": "1.6.0",
+    "matplotlib": "3.11.2",
+    "seaborn": "0.13.2"
+  }
+}
