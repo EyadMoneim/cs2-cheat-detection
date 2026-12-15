@@ -147,6 +147,7 @@ The split into five files is workable for five independent study/presentation as
 7. **P3 — Standardize AP terminology and chart caveats.** Define AP/PR-AUC convention; identify truncated axes, truncated tree diagrams, impurity-importance limits, and SVM percentile clipping.
 8. **P3 — Improve presentation balance and rerun expectations.** Add concise topic summaries for NB/SVM, position 04E as a synthesis assignment, and disclose that rerunning cells writes/overwrites figures.
 9. iam ahmed.
+10. I am Mahmoud mostafa
 ## Verdict
 
 **NEEDS REVISION**
